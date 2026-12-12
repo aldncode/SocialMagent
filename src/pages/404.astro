@@ -1,23 +1,12 @@
 ---
-// 404 — not found.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Button from '../components/Button.astro';
-import { notFound } from '../data/services';
 ---
 
-<BaseLayout
-  title={notFound.meta.title}
-  description={notFound.meta.description}
-  noindex={true}
-  path="/404"
->
-  <Hero variant="compact" title={notFound.title} lead={notFound.text} actions={false} />
-  <section class="section section--sm">
-    <div class="container">
-      <Button variant="primary" href="/">
-        {notFound.linkLabel}
-      </Button>
-    </div>
+<BaseLayout title="Page not found" description="That page is not here.">
+  <section class="wrap notfound">
+    <span class="overline">404</span>
+    <h1>Nothing at this address.</h1>
+    <p class="lede">The page moved, or it never existed. The switch is still where you left it.</p>
+    <p><a class="btn btn--primary" href="/">Go to the start</a></p>
   </section>
 </BaseLayout>

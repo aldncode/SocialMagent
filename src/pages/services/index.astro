@@ -1,144 +1,101 @@
 ---
-// Services — four sections with anchors: who it's for, what we do, what you get, CTA.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/Hero.astro';
-import Button from '../../components/Button.astro';
-import Chip from '../../components/Chip.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { services } from '../../data/services';
-
-const meta = {
-  title: 'Services — Social Magent',
-  description:
-    'Lead generation, AI workflow automation, managed IT and cloud security for growing Indian businesses — who each service is for and what you get.',
-};
+import { services, steps } from '../../data/site.js';
 ---
 
-<BaseLayout title={meta.title} description={meta.description} path="/services">
-  <Hero
-    variant="compact"
-    title="Services"
-    lead="Four services for growing businesses. Each one can stand alone or run as part of a single engagement."
-    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
-    actions={false}
-  />
-
-  <nav class="section section--sm" aria-label="Service sections">
-    <div class="container">
-      <ul class="services-anchor-list">
-        {
-          services.map((service) => (
-            <li>
-              <Chip as="a" href={`#${service.id}`}>
-                {service.navLabel}
-              </Chip>
-            </li>
-          ))
-        }
-      </ul>
+<BaseLayout
+  title="Services"
+  description="Lead generation and appointment scheduling, AI and workflow automation, managed IT, and cloud and cybersecurity for growing Indian businesses."
+>
+  <section class="section wrap">
+    <div class="page-head">
+      <span class="overline">What Magent takes on</span>
+      <h1>Four things, handled.</h1>
+      <p class="lede">
+        No long pitch. Here is the problem, what we do about it, and what changes when we do.
+      </p>
     </div>
-  </nav>
 
-  {
-    services.map((service, i) => (
-      <section
-        class={`section${i % 2 === 1 ? ' section--alt' : ''}`}
-        id={service.id}
-        aria-labelledby={`${service.id}-heading`}
-      >
-        <div class="container">
-          <header class="section-head">
-            <span class="overline">Service</span>
-            <h2 id={`${service.id}-heading`}>{service.title}</h2>
-            <p>{service.cardText}</p>
-          </header>
-
-          <div class="service-detail">
-            <div class="service-detail__block">
-              <h3>Who it’s for</h3>
-              <p class="body-text">{service.who}</p>
+    <div class="services-list">
+      {
+        services.map((s) => (
+          <article class="service" id={s.id}>
+            <div>
+              <p class="service__number">{s.number} / 04</p>
+              <h2 class="service__title">{s.title}</h2>
+              <p class="service__line">
+                <strong>The problem. </strong>{s.problem}
+              </p>
+              <p class="service__line">
+                <strong>What we do. </strong>{s.solution}
+              </p>
+              <a class="btn btn--ghost btn--sm" href="/book">Book a free audit</a>
             </div>
 
-            <div class="service-detail__block">
-              <h3>What we do</h3>
-              <ul class="service-detail__list service-detail__list--accent">
-                {service.does.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
+            <div class="mini" data-mini>
+              <div class="mini__top">
+                <span class="mini__label">Before / After</span>
+                <span class="mini-toggle">
+                  <input
+                    type="checkbox"
+                    id={`mini-${s.id}`}
+                    role="switch"
+                    aria-label={`Show ${s.title} with Magent on`}
+                    aria-checked="false"
+                  />
+                  <span class="mini-toggle__track" aria-hidden="true">
+                    <span class="mini-toggle__knob"></span>
+                  </span>
+                </span>
+              </div>
 
-            <div class="service-detail__block">
-              <h3>What you get</h3>
-              <ul class="service-detail__list">
-                {service.gets.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
+              <div class="mini__view mini__view--off">
+                <div class="mini__card">
+                  <strong>{s.offLabel}</strong>
+                  {s.offText}
+                </div>
+              </div>
+              <div class="mini__view mini__view--on">
+                <div class="mini__card mini__card--on">
+                  <strong>{s.onLabel}</strong>
+                  {s.onText}
+                </div>
+              </div>
             </div>
+          </article>
+        ))
+      }
+    </div>
 
-            <div class="service-detail__block">
-              <Button variant="primary" href="/contact">
-                {service.cta}
-              </Button>
-            </div>
+    <div class="steps" aria-label="How we work">
+      {
+        steps.map((s, i) => (
+          <div class="step">
+            <p class="step__number">0{i + 1}</p>
+            <p class="step__title">{s.title}</p>
+            <p class="step__text">{s.text}</p>
           </div>
-        </div>
-      </section>
-    ))
-  }
+        ))
+      }
+    </div>
+    <p class="steps__note small">No long discovery phase. We look, we build, we keep it running.</p>
+  </section>
 
-  <CtaBand
-    variant="dark"
-    title="Not sure which service fits?"
-    buttonLabel="Book a free 30-minute audit"
-    buttonHref="/contact"
-  >
-    Tell us where it hurts and we will point you at the right starting place.
-  </CtaBand>
+  <section class="section section--tight wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Start with 30 minutes.</h2>
+        <p class="lede">Tell us what is slipping. We will tell you what we would fix first.</p>
+      </div>
+      <a class="btn btn--primary" href="/book">Book a free 30-minute audit</a>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('.mini-toggle input').forEach(function (input) {
+      input.addEventListener('change', function () {
+        input.setAttribute('aria-checked', String(input.checked));
+      });
+    });
+  </script>
 </BaseLayout>
-
-<style>
-  .services-anchor-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-    padding: 0;
-  }
-
-  .service-detail {
-    display: grid;
-    gap: var(--space-6);
-    max-width: 48rem;
-  }
-
-  .service-detail__block h3 {
-    font-family: var(--font-sans);
-    font-size: var(--fs-h5);
-    letter-spacing: var(--ls-normal);
-    margin-bottom: var(--space-2);
-  }
-
-  .service-detail__list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2);
-    max-width: var(--measure);
-  }
-
-  .service-detail__list li {
-    color: var(--color-text-muted);
-    padding-inline-start: var(--space-3);
-    border-inline-start: 2px solid var(--color-border-strong);
-  }
-
-  .service-detail__list--accent li {
-    border-inline-start-color: var(--color-accent);
-  }
-
-  section[id] {
-    scroll-margin-top: 6rem;
-  }
-</style>

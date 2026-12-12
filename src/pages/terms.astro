@@ -1,40 +1,38 @@
 ---
-// Terms — short starter template (to be reviewed by owner).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Notice from '../components/Notice.astro';
-import { legal } from '../data/services';
 ---
 
 <BaseLayout
-  title={legal.terms.meta.title}
-  description={legal.terms.meta.description}
-  path="/terms"
+  title="Terms"
+  description="The terms for using socialmagent.online and booking a free audit with Social Magent."
 >
-  <Hero
-    variant="compact"
-    title="Terms of use"
-    lead={legal.terms.updated}
-    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Terms' }]}
-    actions={false}
-  />
+  <section class="section wrap legal">
+    <span class="overline">Terms</span>
+    <h1>Terms, plainly.</h1>
 
-  <section class="section">
-    <div class="container container--content">
-      <Notice variant="warning" title="To be reviewed by owner">
-        {legal.terms.reviewNote}
-      </Notice>
+    <h2>Using this site</h2>
+    <p>
+      You are welcome to look around and use the demo. Do not try to break it or copy it as your
+      own. Everything here is the property of Social Magent.
+    </p>
 
-      <div class="legal-body" style="margin-top: var(--space-6);">
-        {
-          legal.terms.sections.map((section) => (
-            <div style="margin-bottom: var(--space-5);">
-              <h2>{section.heading}</h2>
-              <p class="body-text">{section.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
+    <h2>The free audit</h2>
+    <p>
+      The 30-minute audit is free and carries no obligation. We will look at what you tell us and
+      give you a straight answer on what we would fix first. If we are not the right fit, we will
+      say that too.
+    </p>
+
+    <h2>What is illustrative</h2>
+    <p>
+      The numbers in the demo — enquiry counts, rupee values, booked slots — are examples. They
+      show what the difference can look like. They are not a quote or a promise of results.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      We may update these terms. The version on this page is the one that applies. Questions:
+      <a href="mailto:hello@socialmagent.online" style="color:var(--accent)">hello@socialmagent.online</a>.
+    </p>
   </section>
 </BaseLayout>

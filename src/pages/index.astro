@@ -1,78 +1,320 @@
 ---
-// Home — hero, what we do (4 service cards), 3-step process, founder block, closing CTA.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Capabilities from '../components/Capabilities.astro';
-import FeatureCard from '../components/FeatureCard.astro';
-import FounderBlock from '../components/FounderBlock.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { home, services, processSteps } from '../data/services';
+import { businessTypes, outcomes } from '../data/site.js';
+
+const initial = businessTypes[0];
+const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 ---
 
-<BaseLayout title={home.meta.title} description={home.meta.description} path="/">
-  <Hero
-    variant="editorial"
-    title={home.hero.title}
-    lead={home.hero.lead}
-    primaryLabel={home.hero.primaryCta}
-    primaryHref="/contact"
-    secondaryLabel={home.hero.secondaryCta}
-    secondaryHref="/services"
-  />
+<BaseLayout
+  title="Magent ON. See what your business misses after hours"
+  description="Turn Magent on and watch the same 9:47 PM night replay with every enquiry answered and every slot booked. Then book a free 30-minute audit."
+>
+  <section class="experience wrap" id="experience" data-experience>
+    <div class="experience__intro">
+      <span class="overline">Social Magent · Business that answers back</span>
 
-  <section class="section section--alt" aria-labelledby="what-we-do">
-    <div class="container">
-      <Capabilities
-        overline={home.whatWeDo.overline}
-        title={home.whatWeDo.title}
-        intro={home.whatWeDo.intro}
-      >
+      <h1 class="experience__headline headline-off">This is your business at 9:47 PM.</h1>
+      <h2 class="experience__headline headline-on">Same night. Different morning.</h2>
+
+      <p class="lede experience__sub sub-off">Pick your kind of business. Then watch the night unfold.</p>
+      <p class="lede experience__sub sub-on">Same enquiries. Same night. Someone answers this time.</p>
+    </div>
+
+    <!-- Step 1: business type -->
+    <fieldset class="type-picker">
+      <legend class="step-label">Step 1 — What kind of business is it?</legend>
+      <div class="type-picker__options">
         {
-          services.map((service) => (
-            <FeatureCard title={service.title} href={`/services#${service.id}`}>
-              {service.cardText}
-            </FeatureCard>
+          businessTypes.map((b, i) => (
+            <div class="type-chip">
+              <input
+                type="radio"
+                name="business-type"
+                id={`type-${b.id}`}
+                value={b.id}
+                checked={i === 0}
+              />
+              <label for={`type-${b.id}`}>{b.label}</label>
+            </div>
           ))
         }
-      </Capabilities>
-    </div>
-  </section>
+      </div>
+    </fieldset>
 
-  <section class="section" aria-labelledby="process">
-    <div class="container">
-      <Capabilities
-        overline={home.process.overline}
-        title={home.process.title}
-        intro={home.process.intro}
-      >
+    <p class="scenario-line">
+      <span id="scenario-off">{initial.offLine}</span>
+      <span class="scenario-on" id="scenario-on">{initial.onLine}</span>
+    </p>
+
+    <!-- Step 3: the switch that changes everything -->
+    <div class="switch-zone">
+      <div class="hero-switch">
+        <span class="hero-switch__glow" aria-hidden="true"></span>
+        <input
+          class="hero-switch__input"
+          type="checkbox"
+          id="magent-toggle"
+          role="switch"
+          aria-label="Magent on or off"
+          aria-checked="false"
+        />
+        <label class="hero-switch__label" for="magent-toggle">
+          <span class="hero-switch__track" aria-hidden="true">
+            <span class="hero-switch__knob"></span>
+          </span>
+          <span class="hero-switch__text" aria-hidden="true">
+            <span class="hero-switch__text-off">MAGENT: OFF</span>
+            <span class="hero-switch__text-on">MAGENT: ON</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="switch-controls">
+        <button type="button" class="replay-btn" id="replay-off">Replay without Magent</button>
+        <button type="button" class="replay-btn" id="sound-toggle" aria-pressed="false">Sound: off</button>
+      </div>
+    </div>
+
+    <!-- Step 2: the night itself -->
+    <div class="scene" aria-label="What happens tonight">
+      <div class="phone">
+        <div class="phone__screen">
+          <div class="phone__notch" aria-hidden="true"></div>
+          <div class="phone__contact">
+            <span class="phone__avatar" aria-hidden="true">SM</span>
+            <div>
+              <div class="phone__contact-name">Your business</div>
+              <div class="phone__contact-sub">last seen today at 6:02 PM</div>
+            </div>
+          </div>
+
+          <ol class="phone__messages" id="messages">
+            {
+              initial.enquiries.map((msg) => (
+                <li class="msg" data-msg>
+                  <p class="msg__q" data-msg-q>{msg.q}</p>
+                  <p class="msg__a" data-msg-a>{msg.a}</p>
+                  <span class="msg__tag" aria-hidden="true">no reply</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <p class="phone__stamp">
+            <span class="stamp-off">9:47 PM · Nobody is replying.</span>
+            <span class="stamp-on">9:47 PM · Replied in seconds, every time.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="scene__side">
+        <div class="calendar" aria-label="Tomorrow's calendar">
+          <div class="calendar__head">
+            <h2 class="calendar__title">Tomorrow</h2>
+            <span class="calendar__note">
+              <span class="stamp-off">0 booked</span>
+              <span class="stamp-on">3 booked</span>
+            </span>
+          </div>
+          <ul class="calendar__slots">
+            <li class="slot">
+              <span class="slot__time">10:00 AM</span>
+              <span><span class="slot__status--open">open</span><span class="slot__status--booked">booked</span></span>
+            </li>
+            <li class="slot">
+              <span class="slot__time">6:00 PM</span>
+              <span><span class="slot__status--open">open</span><span class="slot__status--booked">booked</span></span>
+            </li>
+            <li class="slot">
+              <span class="slot__time">6:30 PM</span>
+              <span><span class="slot__status--open">open</span><span class="slot__status--booked">booked</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="counters" aria-label="Tonight's numbers">
+          <div class="counter counter--off">
+            <div class="counter__row">
+              <span class="counter__value" id="missed-count" data-target={initial.missed}>{initial.missed}</span>
+              <span class="counter__label">Enquiries missed <span class="illustrative">illustrative</span></span>
+            </div>
+            <div class="counter__row">
+              <span class="counter__value" id="lost-count" data-target={initial.value}>{inr(initial.value)}</span>
+              <span class="counter__label">Estimated value lost <span class="illustrative">illustrative</span></span>
+            </div>
+          </div>
+          <div class="counter counter--on">
+            <div class="counter__row">
+              <span class="counter__value" id="booked-count" data-target={initial.booked}>{initial.booked}</span>
+              <span class="counter__label">Appointments booked</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="experience__cta section--tight">
+      <ol class="outcomes">
         {
-          processSteps.map((step) => (
-            <FeatureCard index={step.index} title={step.title}>
-              {step.text}
-            </FeatureCard>
+          outcomes.map((line, i) => (
+            <li>
+              <span class="outcomes__index">0{i + 1}</span>
+              <span>{line}</span>
+            </li>
           ))
         }
-      </Capabilities>
+      </ol>
+      <a class="btn btn--primary" href="/book">Book a free 30-minute audit</a>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="founder">
-    <div class="container">
-      <FounderBlock
-        overline={home.founder.overline}
-        title={home.founder.title}
-        story={home.founder.story}
-        photoAlt={home.founder.photoAlt}
-      />
-    </div>
-  </section>
+  <!-- Scenario data, read by the small script below. -->
+  <script type="application/json" id="business-data" set:html={JSON.stringify(businessTypes)}></script>
 
-  <CtaBand
-    variant="dark"
-    title={home.cta.title}
-    buttonLabel={home.cta.buttonLabel}
-    buttonHref="/contact"
-  >
-    {home.cta.text}
-  </CtaBand>
+  <script is:inline>
+    (function () {
+      const data = JSON.parse(document.getElementById('business-data').textContent);
+      const toggle = document.getElementById('magent-toggle');
+      const replay = document.getElementById('replay-off');
+      const soundBtn = document.getElementById('sound-toggle');
+      const scenarioOff = document.getElementById('scenario-off');
+      const scenarioOn = document.getElementById('scenario-on');
+      const msgList = document.getElementById('messages');
+      const msgs = Array.from(document.querySelectorAll('[data-msg]'));
+      const missedEl = document.getElementById('missed-count');
+      const lostEl = document.getElementById('lost-count');
+      const bookedEl = document.getElementById('booked-count');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let current = data[0];
+      let timers = [];
+      let soundOn = false;
+      let audio = null;
+
+      const clearTimers = () => {
+        timers.forEach(clearTimeout);
+        timers = [];
+      };
+      const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+      function click() {
+        if (!soundOn) return;
+        try {
+          audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = 520;
+          gain.gain.setValueAtTime(0.06, audio.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.06);
+          osc.connect(gain).connect(audio.destination);
+          osc.start();
+          osc.stop(audio.currentTime + 0.06);
+        } catch (e) {
+          /* sound is a nice-to-have; ignore if unsupported */
+        }
+      }
+
+      function countTo(el, target, format) {
+        if (el.raf) cancelAnimationFrame(el.raf);
+        if (reduce.matches) {
+          el.textContent = format(target);
+          return;
+        }
+        el.textContent = format(0);
+        const start = performance.now();
+        const duration = 850;
+        function frame(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = format(Math.round(target * eased));
+          if (p < 1) el.raf = requestAnimationFrame(frame);
+        }
+        el.raf = requestAnimationFrame(frame);
+      }
+
+      function updateScenario() {
+        scenarioOff.textContent = current.offLine;
+        scenarioOn.textContent = current.onLine;
+        msgs.forEach((el, i) => {
+          const item = current.enquiries[i];
+          if (!item) return;
+          el.querySelector('[data-msg-q]').textContent = item.q;
+          el.querySelector('[data-msg-a]').textContent = item.a;
+        });
+        missedEl.dataset.target = current.missed;
+        lostEl.dataset.target = current.value;
+        bookedEl.dataset.target = current.booked;
+      }
+
+      function playOff() {
+        clearTimers();
+        msgs.forEach((m) => m.classList.remove('is-visible', 'is-grey'));
+        countTo(missedEl, current.missed, (n) => String(n));
+        countTo(lostEl, current.value, (n) => '₹' + n.toLocaleString('en-IN'));
+        if (reduce.matches) {
+          msgs.forEach((m) => m.classList.add('is-visible', 'is-grey'));
+          return;
+        }
+        msgList.classList.add('is-animating');
+        msgs.forEach((m, i) => {
+          later(() => m.classList.add('is-visible'), i * 620);
+          later(() => m.classList.add('is-grey'), i * 620 + 900);
+        });
+      }
+
+      function playOn() {
+        clearTimers();
+        msgs.forEach((m) => m.classList.remove('is-visible', 'is-grey'));
+        countTo(bookedEl, current.booked, (n) => String(n));
+        if (reduce.matches) {
+          msgs.forEach((m) => m.classList.add('is-visible'));
+          return;
+        }
+        msgList.classList.add('is-animating');
+        msgs.forEach((m, i) => later(() => m.classList.add('is-visible'), i * 620));
+      }
+
+      function syncAria() {
+        toggle.setAttribute('aria-checked', String(toggle.checked));
+      }
+
+      toggle.addEventListener('change', () => {
+        syncAria();
+        click();
+        if (toggle.checked) playOn();
+        else playOff();
+      });
+
+      replay.addEventListener('click', () => {
+        toggle.checked = false;
+        syncAria();
+        click();
+        playOff();
+      });
+
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound: on' : 'Sound: off';
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+        if (soundOn) click();
+      });
+
+      document.querySelectorAll('input[name="business-type"]').forEach((input) => {
+        input.addEventListener('change', () => {
+          const next = data.find((b) => b.id === input.value);
+          if (!next) return;
+          current = next;
+          updateScenario();
+          if (toggle.checked) playOn();
+          else playOff();
+        });
+      });
+
+      syncAria();
+      updateScenario();
+      playOff();
+    })();
+  </script>
 </BaseLayout>

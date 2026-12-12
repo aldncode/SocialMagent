@@ -1,40 +1,42 @@
 ---
-// Privacy — short starter template (to be reviewed by owner).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Notice from '../components/Notice.astro';
-import { legal } from '../data/services';
 ---
 
 <BaseLayout
-  title={legal.privacy.meta.title}
-  description={legal.privacy.meta.description}
-  path="/privacy"
+  title="Privacy"
+  description="What Social Magent collects when you book an audit, why we collect it, and what we do with it."
 >
-  <Hero
-    variant="compact"
-    title="Privacy policy"
-    lead={legal.privacy.updated}
-    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]}
-    actions={false}
-  />
+  <section class="section wrap legal">
+    <span class="overline">Privacy</span>
+    <h1>Privacy, plainly.</h1>
 
-  <section class="section">
-    <div class="container container--content">
-      <Notice variant="warning" title="To be reviewed by owner">
-        {legal.privacy.reviewNote}
-      </Notice>
+    <h2>What we collect</h2>
+    <p>
+      When you book an audit we take your name, WhatsApp number, business type, a preferred time
+      and the problems you picked. That is it. We do not ask for documents or financial details.
+    </p>
 
-      <div class="legal-body" style="margin-top: var(--space-6);">
-        {
-          legal.privacy.sections.map((section) => (
-            <div style="margin-bottom: var(--space-5);">
-              <h2>{section.heading}</h2>
-              <p class="body-text">{section.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
+    <h2>Why we have it</h2>
+    <p>
+      To contact you about the audit and to know what to look at before we speak. We keep it only
+      for that purpose.
+    </p>
+
+    <h2>Who sees it</h2>
+    <p>
+      The people at Magent who run the audit. We do not sell it, rent it, or hand it to advertisers.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      Until it is no longer useful for the conversation, or until you ask us to remove it. Ask us
+      at <a href="mailto:privacy@socialmagent.online" style="color:var(--accent)">privacy@socialmagent.online</a>
+      and we will.
+    </p>
+
+    <h2>Cookies and analytics</h2>
+    <p>
+      This site does not set tracking cookies. If that changes, we will say so here first.
+    </p>
   </section>
 </BaseLayout>

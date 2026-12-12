@@ -1,50 +1,17 @@
 ---
-// BaseLayout — fonts, global stylesheet, skip link, header, main landmark, footer.
-// SEO: unique title/description, canonical, Open Graph, JSON-LD Organization + Service.
 import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource-variable/source-serif-4';
-import '../styles/main.css';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../config/site';
-import { services } from '../data/services';
+import { site } from '../data/site.js';
 
-interface Props {
-  title: string;
-  description?: string;
-  noindex?: boolean;
-  path?: string;
-  footerVariant?: 'light' | 'dark';
-}
+const { title = site.name, description = site.description, ogType = 'website' } = Astro.props;
 
-const {
-  title,
-  description = 'Social Magent helps growing Indian businesses fill their calendar, automate repetitive work and keep their systems running securely.',
-  noindex = false,
-  path = '/',
-  footerVariant = 'dark',
-} = Astro.props;
-
-const siteUrl = 'https://socialmagent.online';
-const canonical = new URL(path, siteUrl).href;
-
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.brand || 'Social Magent',
-  url: siteUrl,
-  ...(site.email && { email: site.email }),
-  ...(site.phone && { telephone: site.phone }),
-  ...(site.linkedin && { sameAs: [site.linkedin] }),
-};
-
-const serviceJsonLd = services.map((service) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: service.title,
-  description: service.meta.description,
-  provider: { '@type': 'Organization', name: site.brand || 'Social Magent', url: siteUrl },
-}));
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+const isHome = Astro.url.pathname === '/';
 ---
 
 <!doctype html>
@@ -52,28 +19,38 @@ const serviceJsonLd = services.map((service) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.brand || 'Social Magent'} />
-    <meta property="og:title" content={title} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0c0e" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en_IN" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Magent — business that answers back." />
+
+    <!-- Twitter / X: large image card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Magent — business that answers back." />
   </head>
-  <body>
+  <body class={isHome ? 'is-experience' : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
-    <main id="main">
-      <slot />
-    </main>
-    <Footer variant={footerVariant} />
+    <div class="page-shell">
+      <Header />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>

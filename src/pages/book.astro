@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, businessTypes, problemChips } from '../data/site.js';
+---
+
+<BaseLayout
+  title="Book an audit"
+  description="Tell Social Magent what is slipping — missed enquiries, no-shows, manual reports, slow IT or security worries. Free 30-minute audit, no obligation."
+>
+  <section class="section wrap">
+    <div class="page-head">
+      <span class="overline">Book an audit</span>
+      <h1>What should we take off your plate?</h1>
+      <p class="lede">Two short steps. No forms to print, no discovery deck.</p>
+    </div>
+
+    <form class="booking" id="booking-form" novalidate>
+      <div class="form-body">
+        <div class="form-step">
+          <div class="form-step__head">
+            <span class="form-step__num">01</span>
+            <h2 class="form-step__title">Pick up to three</h2>
+          </div>
+          <p class="small">Choose what is actually costing you time.</p>
+          <div class="chips" id="chips">
+            {
+              problemChips.map((chip, i) => (
+                <div class="chip">
+                  <input type="checkbox" id={`chip-${i}`} name="problems" value={chip} />
+                  <label for={`chip-${i}`}>{chip}</label>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="form-step">
+          <div class="form-step__head">
+            <span class="form-step__num">02</span>
+            <h2 class="form-step__title">Where do we reach you?</h2>
+          </div>
+          <div class="fields">
+            <div class="field field--wide">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp number</label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="+91 98765 43210"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="business">Business type</label>
+              <select id="business" name="businessType" required>
+                <option value="" selected disabled>Select one</option>
+                {
+                  businessTypes.map((b) => (
+                    <option value={b.label}>{b.label}</option>
+                  ))
+                }
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label for="preferred-time">Preferred time</label>
+              <select id="preferred-time" name="preferredTime" required>
+                <option value="" selected disabled>Select a window</option>
+                <option value="Morning, 9 AM – 12 PM">Morning, 9 AM – 12 PM</option>
+                <option value="Afternoon, 12 PM – 4 PM">Afternoon, 12 PM – 4 PM</option>
+                <option value="Evening, 4 PM – 7 PM">Evening, 4 PM – 7 PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Book my free audit</button>
+        <p class="form-note">Free. 30 minutes. No obligation.</p>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <p class="small" id="demo-note" hidden></p>
+      </div>
+
+      <div class="case-opened" id="case-opened" role="status" aria-live="polite">
+        <p class="overline">Confirmation</p>
+        <h2 class="case-opened__title">Case opened.</h2>
+        <p class="case-opened__text">
+          We have what you gave us and we will look at it before we speak. If you left a WhatsApp
+          number, that is where we will reach you.
+        </p>
+        <ul class="received-list" id="received-list"></ul>
+        <a class="btn btn--ghost btn--sm" href="/">Back to the start</a>
+      </div>
+    </form>
+  </section>
+
+  <script type="application/json" id="book-config" set:html={JSON.stringify({ endpoint: site.formEndpoint })}></script>
+
+  <script is:inline>
+    (function () {
+      const config = JSON.parse(document.getElementById('book-config').textContent);
+      const form = document.getElementById('booking-form');
+      const chips = Array.from(document.querySelectorAll('#chips input'));
+      const error = document.getElementById('form-error');
+      const demoNote = document.getElementById('demo-note');
+      const received = document.getElementById('received-list');
+
+      if (!config.endpoint) {
+        demoNote.textContent = 'Demo mode: nothing has been sent yet. Set the form endpoint to go live.';
+        demoNote.hidden = false;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('change', () => {
+          const chosen = chips.filter((c) => c.checked);
+          if (chosen.length > 3) {
+            chip.checked = false;
+            return;
+          }
+          chips.forEach((c) => {
+            c.disabled = chosen.length >= 3 && !c.checked;
+          });
+        });
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        error.textContent = '';
+
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const whatsapp = String(data.get('whatsapp') || '').trim();
+        const businessType = String(data.get('businessType') || '');
+        const preferredTime = String(data.get('preferredTime') || '');
+        const problems = chips.filter((c) => c.checked).map((c) => c.value);
+
+        if (!name || !whatsapp || !businessType || !preferredTime || !problems.length) {
+          error.textContent = 'Add your name, WhatsApp number, business type, a time and at least one problem.';
+          return;
+        }
+
+        const payload = {
+          type: 'audit_request',
+          name,
+          whatsapp,
+          businessType,
+          preferredTime,
+          problems,
+          source: window.location.href,
+          submittedAt: new Date().toISOString(),
+        };
+
+        if (config.endpoint) {
+          try {
+            const response = await fetch(config.endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (!response.ok) throw new Error('Request failed');
+          } catch (e) {
+            error.textContent = 'That did not send. Please try again in a moment.';
+            return;
+          }
+        }
+
+        received.innerHTML = '';
+        problems.forEach((problem) => {
+          const li = document.createElement('li');
+          li.textContent = problem;
+          received.appendChild(li);
+        });
+
+        form.classList.add('is-done');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</BaseLayout>
