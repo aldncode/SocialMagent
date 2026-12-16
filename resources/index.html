@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — SocialMagent</title>
+  <meta name="description" content="Interactive CAC/ROAS unit economics calculator, CRO checklists, and growth playbooks from SocialMagent." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/">
+        <span class="logo-mark" aria-hidden="true"></span>
+        SocialMagent
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/resources/" aria-current="page">Resources</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <div class="topbar-right">
+        <a class="btn btn-accent btn-sm" href="/#contact">Start a project</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/resources/">Resources</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#contact" class="btn btn-accent btn-sm">Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="mono mono-accent">TOOLS &amp; PLAYBOOKS</span>
+        <h1>Internal frameworks, <span class="serif-italic">open</span> to operators.</h1>
+        <p>
+          The exact calculators, tear-down checklists, and creative testing matrices we use inside client engagements.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Unit Economics Calculator -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="mono mono-accent">INTERACTIVE MODEL</span>
+            <h2>Break-even ROAS &amp; target CPA.</h2>
+          </div>
+          <p>Adjust your economics to see the real ceiling on what you can afford to pay for a customer.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="field">
+              <label for="calc-aov">Average Order / First-Year Value ($)</label>
+              <input id="calc-aov" type="number" value="180" min="1" />
+            </div>
+            <div class="field">
+              <label for="calc-margin">Gross Margin (%)</label>
+              <input id="calc-margin" type="number" value="65" min="1" max="100" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="calc-spend">Monthly Ad Spend ($)</label>
+              <input id="calc-spend" type="number" value="15000" min="100" step="500" />
+            </div>
+          </div>
+
+          <div class="calc-panel">
+            <span class="mono mono-accent">COMPUTED GUARDRAILS</span>
+            <div class="calc-results">
+              <div class="calc-stat">
+                <span class="mono">BREAK-EVEN ROAS</span>
+                <strong class="accent" id="out-roas">1.54x</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="mono">MAX ALLOWABLE CPA</span>
+                <strong id="out-cpa">$117.00</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="mono">BREAK-EVEN REVENUE</span>
+                <strong id="out-rev">$23,077</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="mono">TARGET 2.5X REVENUE</span>
+                <strong id="out-target">$37,500</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playbooks Library -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="mono mono-accent">FIELD PLAYBOOKS</span>
+            <h2>Systems you can deploy this week.</h2>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter resources">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="cro">CRO</button>
+          <button class="filter-btn" type="button" data-filter="paid">Paid Media</button>
+          <button class="filter-btn" type="button" data-filter="brand">Positioning</button>
+        </div>
+
+        <div class="grid-2" id="filter-grid">
+          <article class="card" data-category="cro">
+            <span class="mono">CHECKLIST &bull; CRO</span>
+            <h3>The 14-Point Landing Page Tear-Down</h3>
+            <p>Every diagnostic check we run on hero clarity, message-match, social proof density, and form friction before launching traffic.</p>
+            <div class="card-footer">
+              <span class="mono">READ TIME: 4 MIN</span>
+              <button class="text-link open-reader" type="button" data-doc="cro-teardown">Open playbook &rarr;</button>
+            </div>
+          </article>
+
+          <article class="card" data-category="paid">
+            <span class="mono">MATRIX &bull; PAID MEDIA</span>
+            <h3>3x3 Creative Testing Architecture</h3>
+            <p>How to structure hooks, bodies, and offers so you isolate what actually drives lower CPA instead of burning budget on random variations.</p>
+            <div class="card-footer">
+              <span class="mono">READ TIME: 5 MIN</span>
+              <button class="text-link open-reader" type="button" data-doc="creative-matrix">Open playbook &rarr;</button>
+            </div>
+          </article>
+
+          <article class="card" data-category="brand">
+            <span class="mono">WORKSHEET &bull; POSITIONING</span>
+            <h3>Category Narrative &amp; Wedge Brief</h3>
+            <p>A one-page positioning template that forces sharp choices on who you are for, what status quo you replace, and why now.</p>
+            <div class="card-footer">
+              <span class="mono">READ TIME: 4 MIN</span>
+              <button class="text-link open-reader" type="button" data-doc="positioning-brief">Open playbook &rarr;</button>
+            </div>
+          </article>
+
+          <article class="card" data-category="paid">
+            <span class="mono">AUDIT &bull; ATTRIBUTION</span>
+            <h3>Post-iOS Measurement Sanity Check</h3>
+            <p>A practical guide to pairing platform ROAS with MER, holdout tests, and post-purchase attribution without over-engineering.</p>
+            <div class="card-footer">
+              <span class="mono">READ TIME: 5 MIN</span>
+              <button class="text-link open-reader" type="button" data-doc="attribution-check">Open playbook &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
+      <span class="mono mono-accent" id="modal-tag">PLAYBOOK</span>
+      <h2 id="modal-title">Title</h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="/">
+            <span class="logo-mark" aria-hidden="true"></span>
+            SocialMagent
+          </a>
+          <p class="mono" style="margin-top: 12px;">MODERN MARKETING, CREATIVE &amp; CONVERSION STUDIO.</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/resources/">Resources</a>
+          <a href="/blog/">Blog</a>
+          <a href="mailto:hello@socialmagent.online">hello@socialmagent.online</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> SocialMagent. All rights reserved.</span>
+        <span>socialmagent.online</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

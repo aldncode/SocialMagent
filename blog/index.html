@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — SocialMagent</title>
+  <meta name="description" content="Field notes on brand positioning, paid acquisition, creative strategy, and conversion architecture from SocialMagent." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/">
+        <span class="logo-mark" aria-hidden="true"></span>
+        SocialMagent
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/resources/">Resources</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </nav>
+      <div class="topbar-right">
+        <a class="btn btn-accent btn-sm" href="/#contact">Start a project</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/resources/">Resources</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#contact" class="btn btn-accent btn-sm">Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="mono mono-accent">FIELD NOTES</span>
+        <h1>Essays on demand, <span class="serif-italic">craft</span> &amp; conversion.</h1>
+        <p>
+          Observations from inside active ad accounts, positioning sprints, and landing page experiments. No recycled LinkedIn platitudes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Essay -->
+    <section class="section">
+      <div class="wrap">
+        <article class="card" style="padding: clamp(28px, 4vw, 48px);">
+          <div class="work-top">
+            <span class="mono mono-accent">FEATURED ESSAY &bull; STRATEGY</span>
+            <span class="mono">6 MIN READ</span>
+          </div>
+          <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.08; margin: 0;">
+            Why most paid social fails before the first click
+          </h2>
+          <p style="max-width: 65ch;">
+            Teams blame Meta's algorithm or rising CPMs when acquisition stalls. Nine times out of ten, the real culprit is undifferentiated positioning paired with a generic homepage that forces the buyer to do the translation work.
+          </p>
+          <div class="card-footer">
+            <span class="mono">BY SOCIALMAGENT STRATEGY DESK</span>
+            <button class="text-link open-reader" type="button" data-doc="essay-paid-social">Read full essay &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Articles Grid -->
+    <section class="section">
+      <div class="wrap">
+        <div class="filter-bar" role="tablist" aria-label="Filter blog posts">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="strategy">Strategy</button>
+          <button class="filter-btn" type="button" data-filter="creative">Creative</button>
+          <button class="filter-btn" type="button" data-filter="web">Web &amp; CRO</button>
+        </div>
+
+        <div class="grid-3" id="filter-grid">
+          <article class="card" data-category="creative">
+            <span class="mono">CREATIVE &bull; 5 MIN</span>
+            <h3>The anatomy of a high-converting first three seconds</h3>
+            <p>Why pattern-interrupts without product context burn cheap impressions—and how to open with an unmistakable buyer tension.</p>
+            <div class="card-footer">
+              <span class="mono">DEC 2026</span>
+              <button class="text-link open-reader" type="button" data-doc="essay-first-three-seconds">Read &rarr;</button>
+            </div>
+          </article>
+
+          <article class="card" data-category="web">
+            <span class="mono">WEB &amp; CRO &bull; 4 MIN</span>
+            <h3>Stop sending paid traffic to your homepage</h3>
+            <p>Your homepage is built for everyone. Paid traffic arrives with one specific itch. Here is how dedicated message-match pages lift conversion.</p>
+            <div class="card-footer">
+              <span class="mono">NOV 2026</span>
+              <button class="text-link open-reader" type="button" data-doc="essay-landing-pages">Read &rarr;</button>
+            </div>
+          </article>
+
+          <article class="card" data-category="strategy">
+            <span class="mono">STRATEGY &bull; 6 MIN</span>
+            <h3>MER vs. platform ROAS: what to actually trust</h3>
+            <p>Platform dashboards will always claim credit. How to run a clean weekly scorecard anchored on contribution margin.</p>
+            <div class="card-footer">
+              <span class="mono">OCT 2026</span>
+              <button class="text-link open-reader" type="button" data-doc="essay-mer-roas">Read &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
+      <span class="mono mono-accent" id="modal-tag">ESSAY</span>
+      <h2 id="modal-title">Title</h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="/">
+            <span class="logo-mark" aria-hidden="true"></span>
+            SocialMagent
+          </a>
+          <p class="mono" style="margin-top: 12px;">MODERN MARKETING, CREATIVE &amp; CONVERSION STUDIO.</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/resources/">Resources</a>
+          <a href="/blog/">Blog</a>
+          <a href="mailto:hello@socialmagent.online">hello@socialmagent.online</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> SocialMagent. All rights reserved.</span>
+        <span>socialmagent.online</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,16 +1,8 @@
 {
   "name": "socialmagent",
-  "version": "0.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "^3.7.5",
-    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "astro": "^7.4.7"
+    "build": "rm -rf dist && mkdir -p dist/services dist/resources dist/blog && cp index.html styles.css script.js favicon.svg robots.txt dist/ && cp services/index.html dist/services/ && cp resources/index.html dist/resources/ && cp blog/index.html dist/blog/"
   }
 }
