@@ -28,12 +28,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       if (!name || !emailOk || notes.length < 8) {
-        formMsg.textContent = 'Please enter your name, a valid work email, and a short note on your 90-day goal.';
+        formMsg.textContent = 'Please add your name, a valid email, and a quick note about what you are working on.';
         formMsg.hidden = false;
         return;
       }
 
-      formMsg.textContent = `Thanks, ${name.split(' ')[0]}. Your inquiry has been logged—we will reply to ${email} within one business day.`;
+      formMsg.textContent = `Got it, ${name.split(' ')[0]}. We'll reply to ${email} within one business day.`;
       formMsg.hidden = false;
       agencyForm.reset();
     });
@@ -91,54 +91,53 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Playbook & Essay Reader Modal
   const docs = {
     'cro-teardown': {
-      tag: 'PLAYBOOK • CRO',
-      title: 'The 14-Point Landing Page Tear-Down',
+      tag: 'CHECKLIST • LANDING PAGES',
+      title: 'The 14-Point Landing Page Check',
       body: `
-        <p>Before scaling paid traffic, every landing page should pass these core checks:</p>
+        <p>Before you spend another dollar on ads, check your landing page against these basics:</p>
         <ul>
-          <li><strong>5-Second Clarity:</strong> Can a cold visitor state what you do, who it is for, and the concrete outcome without scrolling?</li>
-          <li><strong>Ad-to-Page Message Match:</strong> Does the headline mirror the exact promise and vocabulary of the ad that brought them there?</li>
-          <li><strong>Specificity Over Adjectives:</strong> Replace vague claims ("world-class", "seamless") with verifiable numbers, timelines, and mechanisms.</li>
-          <li><strong>Objection Handling Near the CTA:</strong> Place pricing clarity, security, or turnaround expectations directly beside the primary button.</li>
-          <li><strong>Zero Navigation Leaks:</strong> Remove unnecessary header links on dedicated paid campaign pages.</li>
+          <li><strong>The 5-second test:</strong> Can a stranger tell what you sell and who it's for without scrolling?</li>
+          <li><strong>Same promise as the ad:</strong> Does the headline match the exact angle that made them click?</li>
+          <li><strong>Real specifics:</strong> Swap vague words like "best-in-class" for real numbers, timelines, and screenshots.</li>
+          <li><strong>Answer the obvious objection:</strong> Put pricing, turnaround time, or guarantee right next to the button.</li>
+          <li><strong>Fewer exits:</strong> On a paid ad landing page, you don't need 12 nav links pulling people away.</li>
         </ul>
-        <p>Run this audit monthly on your top three spend-receiving URLs before touching ad bids.</p>
       `,
     },
     'creative-matrix': {
-      tag: 'MATRIX • PAID MEDIA',
-      title: '3x3 Creative Testing Architecture',
+      tag: 'TEMPLATE • PAID ADS',
+      title: 'How we structure a 3x3 ad test',
       body: `
-        <p>Random ad variations create noisy data. We isolate variables across a clean 3x3 grid:</p>
+        <p>Testing random ads wastes money because you never learn why something worked. Keep it simple:</p>
         <ul>
-          <li><strong>3 Distinct Angles:</strong> Pain/cost of inaction, mechanism/how it works, and social proof/outcome.</li>
-          <li><strong>3 Opening Hooks per Angle:</strong> Visual pattern interrupt, contrarian statement, and direct call-out to the buyer.</li>
-          <li><strong>Strict Graduation Rules:</strong> Promote winners only when thumbstop rate, hold rate, and downstream CPA beat the control over at least 3x target CPA in spend.</li>
+          <li><strong>Pick 3 angles:</strong> One about the problem, one showing how it works, and one customer story.</li>
+          <li><strong>Write 3 hooks per angle:</strong> Different first 3 seconds—a blunt question, a visual demo, or a quick myth-bust.</li>
+          <li><strong>Give winners room:</strong> Don't kill an ad after $10. Let it spend enough to see if people actually buy, not just click.</li>
         </ul>
       `,
     },
     'positioning-brief': {
       tag: 'WORKSHEET • POSITIONING',
-      title: 'Category Narrative & Wedge Brief',
+      title: 'One-page positioning brief',
       body: `
-        <p>Strong positioning is a series of deliberate exclusions. Answer these four prompts in one sentence each:</p>
+        <p>If your team can't agree on what you're saying, write one honest sentence for each of these:</p>
         <ul>
-          <li><strong>The Old Way:</strong> What broken workflow or status quo is your buyer currently tolerating?</li>
-          <li><strong>The Cost of Waiting:</strong> What does doing nothing cost them in time, margin, or pipeline?</li>
-          <li><strong>The Wedge:</strong> What is the single sharpest entry point where you beat every alternative by 10x?</li>
-          <li><strong>The Proof:</strong> What observable shift happens in the first 30 days?</li>
+          <li><strong>Who this is for:</strong> Be specific enough that the wrong people feel excluded.</li>
+          <li><strong>What they hate right now:</strong> The annoying workaround or spreadsheet they're stuck using today.</li>
+          <li><strong>Why switch to you:</strong> The one thing you do noticeably better or faster than the default option.</li>
+          <li><strong>Proof it works:</strong> One real customer result you can back up.</li>
         </ul>
       `,
     },
     'attribution-check': {
-      tag: 'AUDIT • ATTRIBUTION',
-      title: 'Post-iOS Measurement Sanity Check',
+      tag: 'GUIDE • MEASUREMENT',
+      title: 'Sanity-checking your ad attribution',
       body: `
-        <p>Platform ROAS is directional, not financial truth. Anchor weekly decisions on three layers:</p>
+        <p>Ad dashboards are helpful for comparing one ad against another, not for telling you if the business is making money.</p>
         <ul>
-          <li><strong>Marketing Efficiency Ratio (MER):</strong> Total revenue divided by total ad spend across all channels.</li>
-          <li><strong>Contribution Margin:</strong> Gross profit minus ad spend—never optimize for top-line ROAS if margin varies by SKU or tier.</li>
-          <li><strong>Self-Reported Attribution:</strong> Add a single "How did you hear about us?" field to capture dark-social and word-of-mouth lift.</li>
+          <li><strong>Watch total revenue vs. total ad spend:</strong> Keep a simple weekly sheet with real store/CRM revenue.</li>
+          <li><strong>Know your margin:</strong> A 3x ROAS on a low-margin product can still lose money.</li>
+          <li><strong>Ask customers directly:</strong> A single "Where did you hear about us?" field catches podcasts, word of mouth, and dark social.</li>
         </ul>
       `,
     },
@@ -146,33 +145,33 @@ document.addEventListener('DOMContentLoaded', () => {
       tag: 'ESSAY • STRATEGY',
       title: 'Why most paid social fails before the first click',
       body: `
-        <p>When acquisition slows down, the default reaction is to blame the ad platform: rising CPMs, attribution loss, or creative fatigue. Yet when we audit struggling accounts, the creative is rarely ugly—it is simply vague.</p>
-        <p>Paid social is an interruption channel. If your first three seconds sound like every other vendor in the category, the auction charges you a tax for low relevance. Worse, even when a curious buyer clicks, they often land on a broad homepage built for investors, job seekers, and existing customers all at once.</p>
-        <p>Fixing paid performance starts upstream: sharpen the buyer tension, build creative that speaks to one concrete problem, and route that click to a dedicated page that finishes the exact conversation the ad started.</p>
+        <p>When paid ads stop working, the first instinct is to blame the platform—CPMs went up, tracking broke, the algorithm changed. Sometimes that's true. Most of the time, the ad just looks and sounds like every other company in your space.</p>
+        <p>People scrolling Instagram or LinkedIn aren't looking to buy software or book a consult. If your first three seconds sound like a corporate brochure, they keep scrolling—and the platform charges you more for the privilege.</p>
+        <p>Before tweaking bids or audiences, fix two things: say something specific enough that your ideal buyer stops, and send them to a page that finishes that exact thought.</p>
       `,
     },
     'essay-first-three-seconds': {
       tag: 'ESSAY • CREATIVE',
-      title: 'The anatomy of a high-converting first three seconds',
+      title: 'What actually happens in the first three seconds of an ad',
       body: `
-        <p>High thumbstop rate means nothing if the wrong audience stops scrolling. Cheap curiosity hooks inflate click-through rate while tanking downstream conversion.</p>
-        <p>The best hooks combine visual contrast with immediate buyer qualification: name the specific role, show the exact artifact or friction, and imply the payoff—all before the three-second mark.</p>
+        <p>Wild visual stunts get cheap views from people who will never buy from you. That makes your CTR look great and your actual customer cost look terrible.</p>
+        <p>Good hooks don't trick people into watching. They call out a real situation your buyer was dealing with earlier that morning, then show how you solve it.</p>
       `,
     },
     'essay-landing-pages': {
-      tag: 'ESSAY • WEB & CRO',
+      tag: 'ESSAY • WEB',
       title: 'Stop sending paid traffic to your homepage',
       body: `
-        <p>Your homepage has five jobs. A paid campaign landing page has one: convert a buyer who clicked on a specific promise.</p>
-        <p>When we replace homepage traffic with dedicated angle-matched landing pages, conversion rates routinely jump 40% to 110% without changing a single ad bid.</p>
+        <p>Your homepage has to explain your whole company to investors, job applicants, partners, and customers. A buyer who clicked a specific ad doesn't care about any of that.</p>
+        <p>Send them to a clean, focused page built for that single ad angle. Almost every time we do this, conversion rates jump without touching a single ad setting.</p>
       `,
     },
     'essay-mer-roas': {
       tag: 'ESSAY • STRATEGY',
-      title: 'MER vs. platform ROAS: what to actually trust',
+      title: 'Why ad-platform ROAS lies to you (and what to check instead)',
       body: `
-        <p>Every ad platform grades its own homework. If you sum up the conversions claimed by Meta, Google, and TikTok, you will often find more revenue than hit your bank account.</p>
-        <p>Run your weekly budget decisions on Marketing Efficiency Ratio (Total Revenue / Total Ad Spend) paired with contribution margin, and use platform metrics strictly to compare relative ad-set performance.</p>
+        <p>Every ad platform grades its own homework. If you add up the conversions reported by Meta, Google, and TikTok, you'll often see more sales than actually hit your bank account.</p>
+        <p>Use platform numbers to compare ad A against ad B, but make budget decisions off total revenue, total spend, and actual gross margin.</p>
       `,
     },
   };

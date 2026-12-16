@@ -3,6 +3,6 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist/services dist/resources dist/blog && cp index.html styles.css script.js favicon.svg robots.txt dist/ && cp services/index.html dist/services/ && cp resources/index.html dist/resources/ && cp blog/index.html dist/blog/"
+    "build": "rm -rf dist && mkdir -p dist/services dist/resources dist/blog && cp index.html styles.css script.js favicon.svg logo.svg robots.txt dist/ && cp services/index.html dist/services/ && cp resources/index.html dist/resources/ && cp blog/index.html dist/blog/"
   }
 }
