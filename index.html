@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <canvas id="gl-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -32,7 +37,7 @@
         <a href="/blog/">Blog</a>
       </nav>
       <div class="topbar-right">
-        <a class="btn btn-accent btn-sm" href="#contact">Talk to us</a>
+        <a class="btn btn-accent btn-sm magnetic" href="#contact">Talk to us</a>
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
@@ -60,14 +65,16 @@
         <div class="hero-grid">
           <div>
             <h1 class="hero-title">
-              Good marketing feels <span class="accent-word">obvious</span> in hindsight.
+              <span class="reveal-mask"><span class="reveal-line">Good marketing</span></span>
+              <span class="reveal-mask"><span class="reveal-line">feels <span class="accent-word">obvious</span></span></span>
+              <span class="reveal-mask"><span class="reveal-line">in hindsight.</span></span>
             </h1>
             <p class="hero-lead">
               Most growing teams don't have a traffic problem—they have a clarity problem. We help you figure out what to say, run ads people don't immediately skip, and build pages that do the selling.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-accent" href="#contact">Start a conversation &rarr;</a>
-              <a class="btn" href="/services/">Explore services</a>
+              <a class="btn btn-accent magnetic" href="#contact">Start a conversation &rarr;</a>
+              <a class="btn magnetic" href="/services/">Explore services</a>
             </div>
           </div>
 
@@ -98,70 +105,105 @@
       </div>
     </section>
 
-    <!-- What We Fix (Sticky Editorial Split) -->
+    <!-- Scroll-Scrubbed Kinetic Band -->
+    <div class="kinetic-band" aria-hidden="true">
+      <div class="kinetic-track" id="kinetic-track">
+        <span>POSITIONING</span>
+        <span class="dot">&bull;</span>
+        <span class="outline">PAID CREATIVE</span>
+        <span class="dot">&bull;</span>
+        <span>CONVERSION ARCHITECTURE</span>
+        <span class="dot">&bull;</span>
+        <span class="outline">LIFECYCLE</span>
+        <span class="dot">&bull;</span>
+        <span>POSITIONING</span>
+        <span class="dot">&bull;</span>
+        <span class="outline">PAID CREATIVE</span>
+      </div>
+    </div>
+
+    <!-- Interactive 4-Stage System Blueprint -->
     <section class="section" id="focus" data-reveal>
-      <div class="wrap split-grid">
-        <div class="sticky-col">
-          <span class="mono mono-accent">01 / WHAT WE FIX</span>
-          <h2>Where growth usually breaks.</h2>
-          <p>
-            Companies rarely stall because they didn't post enough on social. They stall in the gap between the ad, the landing page, and the follow-up.
-          </p>
-          <a class="btn btn-sm" href="/services/">View full scope &rarr;</a>
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="mono mono-accent">01 / SYSTEM BLUEPRINT</span>
+            <h2>Where growth usually breaks—and how we fix it.</h2>
+          </div>
+          <p>Select a stage to inspect how we turn scattered marketing into one connected system.</p>
         </div>
 
-        <div class="practice-list">
-          <article class="practice-item">
-            <span class="mono mono-accent">01</span>
-            <div>
-              <h3>Vague homepages that sound like everyone else</h3>
-              <p>If a visitor takes more than five seconds to understand what you sell and who it's for, they leave. We rewrite the pitch around real buyer language and rebuild the page hierarchy.</p>
-              <div class="practice-meta">
-                <span>POSITIONING</span>
-                <span>HOMEPAGE COPY</span>
-                <span>INFORMATION ARCHITECTURE</span>
+        <div class="blueprint-grid">
+          <div class="stage-tabs" role="tablist" aria-label="Growth system stages">
+            <button class="stage-tab active" type="button" data-stage="positioning" role="tab" aria-selected="true">
+              <span class="mono mono-accent">01</span>
+              <div>
+                <h3>Vague homepages that sound like everyone else</h3>
+                <p>Visitors shouldn't have to guess what you sell or who it's for.</p>
               </div>
-            </div>
-          </article>
+              <span class="stage-arrow">&rarr;</span>
+            </button>
 
-          <article class="practice-item">
-            <span class="mono mono-accent">02</span>
-            <div>
-              <h3>Ad accounts burning budget on random creative</h3>
-              <p>Boosting posts or testing disconnected variations hides what actually works. We run structured angle-and-hook tests across Meta, Search, and LinkedIn tied to margin.</p>
-              <div class="practice-meta">
-                <span>CREATIVE TESTING</span>
-                <span>PAID SEARCH</span>
-                <span>UNIT ECONOMICS</span>
+            <button class="stage-tab" type="button" data-stage="creative" role="tab" aria-selected="false">
+              <span class="mono mono-accent">02</span>
+              <div>
+                <h3>Ad accounts burning budget on random creative</h3>
+                <p>Testing disconnected variations hides what actually lowers CPA.</p>
               </div>
-            </div>
-          </article>
+              <span class="stage-arrow">&rarr;</span>
+            </button>
 
-          <article class="practice-item">
-            <span class="mono mono-accent">03</span>
-            <div>
-              <h3>Paid clicks sent to generic pages</h3>
-              <p>Sending high-intent ad traffic to a broad homepage leaks conversions. We build dedicated landing pages that match the exact promise of each campaign.</p>
-              <div class="practice-meta">
-                <span>LANDING SYSTEMS</span>
-                <span>CRO</span>
-                <span>FORM SIMPLIFICATION</span>
+            <button class="stage-tab" type="button" data-stage="landing" role="tab" aria-selected="false">
+              <span class="mono mono-accent">03</span>
+              <div>
+                <h3>Paid clicks sent to generic pages</h3>
+                <p>Ad traffic needs a dedicated page that finishes the ad's exact promise.</p>
               </div>
-            </div>
-          </article>
+              <span class="stage-arrow">&rarr;</span>
+            </button>
 
-          <article class="practice-item">
-            <span class="mono mono-accent">04</span>
+            <button class="stage-tab" type="button" data-stage="lifecycle" role="tab" aria-selected="false">
+              <span class="mono mono-accent">04</span>
+              <div>
+                <h3>Leads that go cold after they inquire</h3>
+                <p>Fast booking flows and follow-up keep interested buyers from slipping away.</p>
+              </div>
+              <span class="stage-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="blueprint-canvas" id="blueprint-canvas">
             <div>
-              <h3>Leads that go cold after they inquire</h3>
-              <p>Getting the click is half the job. We tighten booking flows, email/WhatsApp follow-ups, and lifecycle touchpoints so interested buyers don't slip away.</p>
-              <div class="practice-meta">
-                <span>LIFECYCLE</span>
-                <span>BOOKING FLOWS</span>
-                <span>RETENTION</span>
+              <span class="mono mono-accent" id="bp-tag">STAGE 01 / POSITIONING</span>
+              <h3 id="bp-title" style="font-family: var(--font-display); font-size: 1.55rem; margin: 10px 0 12px;">
+                Rewrite the pitch around real buyer language
+              </h3>
+              <p id="bp-desc" style="color: var(--ink-muted); margin: 0;">
+                We interview customers, audit sales calls, and strip out internal jargon so a cold visitor understands your value in five seconds.
+              </p>
+            </div>
+
+            <div class="blueprint-diagram" id="bp-diagram">
+              <div class="bp-node highlight">
+                <span>1. Buyer Tension</span>
+                <span class="mono">5-SEC CLARITY</span>
+              </div>
+              <div class="bp-node">
+                <span>2. Concrete Mechanism</span>
+                <span class="mono">HOW IT WORKS</span>
+              </div>
+              <div class="bp-node">
+                <span>3. Verifiable Proof</span>
+                <span class="mono">TRUST LAYER</span>
               </div>
             </div>
-          </article>
+
+            <div class="bp-deliverables" id="bp-deliverables">
+              <span class="bp-pill">HOMEPAGE COPY</span>
+              <span class="bp-pill">MESSAGE HIERARCHY</span>
+              <span class="bp-pill">SALES DECK</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -292,7 +334,7 @@
             </div>
             <p class="form-msg" id="form-msg" hidden></p>
             <div class="form-actions">
-              <button type="submit" class="btn btn-accent" style="width: 100%;">Open email draft &rarr;</button>
+              <button type="submit" class="btn btn-accent magnetic" style="width: 100%;">Open email draft &rarr;</button>
               <button type="button" class="btn btn-sm" id="copy-brief-btn" style="width: 100%;">Copy brief to clipboard</button>
             </div>
           </form>

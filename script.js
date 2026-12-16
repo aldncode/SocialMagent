@@ -1,5 +1,181 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile navigation toggle + Escape key close
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('is-loaded');
+
+  // 1. WebGL Interactive Magnetic Field Shader (60fps GPU backdrop)
+  const glCanvas = document.getElementById('gl-canvas');
+  if (glCanvas && !prefersReduced) {
+    const gl = glCanvas.getContext('webgl', { alpha: true, antialias: false });
+    if (gl) {
+      const vsSource = `
+        attribute vec2 a_pos;
+        void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+      `;
+      const fsSource = `
+        precision mediump float;
+        uniform vec2 u_res;
+        uniform vec2 u_mouse;
+        uniform float u_time;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / u_res;
+          vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+          vec2 p = (uv - 0.5) * aspect;
+          vec2 m = (u_mouse - 0.5) * aspect;
+
+          float dist = length(p - m);
+          float n = noise(p * 3.2 + vec2(u_time * 0.14, -u_time * 0.11));
+          float n2 = noise(p * 6.4 - vec2(u_time * 0.09, u_time * 0.12));
+          float wave = sin(dist * 10.0 - u_time * 1.4 + n * 3.2) * 0.5 + 0.5;
+
+          float glow = exp(-dist * 3.2) * (0.45 + 0.35 * wave);
+          float ambient = smoothstep(0.35, 0.85, n * 0.65 + n2 * 0.35) * 0.16;
+
+          vec3 base = vec3(0.027, 0.027, 0.035);
+          vec3 orange = vec3(1.0, 0.42, 0.094);
+          vec3 bone = vec3(0.95, 0.94, 0.92);
+
+          vec3 col = base + orange * (glow * 0.34 + ambient * 0.22) + bone * (ambient * 0.06);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, 'u_res');
+      const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+
+      let mx = 0.65;
+      let my = 0.35;
+      let tmx = 0.65;
+      let tmy = 0.35;
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        glCanvas.width = Math.floor(window.innerWidth * dpr);
+        glCanvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      window.addEventListener('pointermove', (e) => {
+        tmx = e.clientX / Math.max(window.innerWidth, 1);
+        tmy = 1.0 - e.clientY / Math.max(window.innerHeight, 1);
+      });
+
+      const start = performance.now();
+      const render = (now) => {
+        mx += (tmx - mx) * 0.06;
+        my += (tmy - my) * 0.06;
+        gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
+        gl.uniform2f(uMouse, mx, my);
+        gl.uniform1f(uTime, (now - start) * 0.001);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      };
+      requestAnimationFrame(render);
+    }
+  }
+
+  // 2. Custom Spring Cursor & Magnetic Buttons (Desktop fine pointer)
+  const cursorDot = document.getElementById('cursor-dot');
+  const cursorRing = document.getElementById('cursor-ring');
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  if (cursorDot && cursorRing && isFinePointer && !prefersReduced) {
+    let cx = -100;
+    let cy = -100;
+    let rx = -100;
+    let ry = -100;
+
+    window.addEventListener('pointermove', (e) => {
+      document.body.classList.add('has-cursor');
+      cx = e.clientX;
+      cy = e.clientY;
+      cursorDot.style.left = `${cx}px`;
+      cursorDot.style.top = `${cy}px`;
+    });
+
+    const tickCursor = () => {
+      rx += (cx - rx) * 0.16;
+      ry += (cy - ry) * 0.16;
+      cursorRing.style.left = `${rx}px`;
+      cursorRing.style.top = `${ry}px`;
+      requestAnimationFrame(tickCursor);
+    };
+    requestAnimationFrame(tickCursor);
+
+    document.querySelectorAll('a, button, input, select, textarea').forEach((el) => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // 3. Scroll Progress & Scrubbed Kinetic Typography Track
+  const scrollProgress = document.getElementById('scroll-progress');
+  const kineticTrack = document.getElementById('kinetic-track');
+  const onScroll = () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${Math.min(1, scrollTop / maxScroll)})`;
+    }
+    if (kineticTrack && !prefersReduced) {
+      const offset = -(scrollTop * 0.22) % 600;
+      kineticTrack.style.transform = `translate3d(${offset}px, 0, 0)`;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 4. Mobile navigation toggle + Escape key close
   const menuBtn = document.getElementById('menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
   if (menuBtn && mobileNav) {
@@ -23,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Interactive Before / After Tear-Down (Home Hero)
+  // 5. Interactive Before / After Tear-Down (Home Hero)
   const tdBtns = document.querySelectorAll('.teardown-btn');
   const tdBadge = document.getElementById('td-badge');
   const tdHeadline = document.getElementById('td-headline');
@@ -70,7 +246,89 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Spotlight hover effect on cards
+  // 6. Interactive 4-Stage System Blueprint (Home)
+  const stageTabs = document.querySelectorAll('.stage-tab');
+  const bpTag = document.getElementById('bp-tag');
+  const bpTitle = document.getElementById('bp-title');
+  const bpDesc = document.getElementById('bp-desc');
+  const bpDiagram = document.getElementById('bp-diagram');
+  const bpDeliverables = document.getElementById('bp-deliverables');
+
+  const stageData = {
+    positioning: {
+      tag: 'STAGE 01 / POSITIONING',
+      title: 'Rewrite the pitch around real buyer language',
+      desc: 'We interview customers, audit sales calls, and strip out internal jargon so a cold visitor understands your value in five seconds.',
+      nodes: [
+        ['1. Buyer Tension', '5-SEC CLARITY', true],
+        ['2. Concrete Mechanism', 'HOW IT WORKS', false],
+        ['3. Verifiable Proof', 'TRUST LAYER', false],
+      ],
+      pills: ['HOMEPAGE COPY', 'MESSAGE HIERARCHY', 'SALES DECK'],
+    },
+    creative: {
+      tag: 'STAGE 02 / PAID CREATIVE',
+      title: 'Structured 3x3 angle and hook testing',
+      desc: 'Instead of boosting random posts, we isolate buyer angles and opening hooks across Meta, Search, and LinkedIn tied directly to margin.',
+      nodes: [
+        ['1. Buyer Angle Isolation', '3 CORE ANGLES', false],
+        ['2. First-3-Second Hooks', 'PATTERN + CONTEXT', true],
+        ['3. Margin Guardrails', 'MER & MAX CPA', false],
+      ],
+      pills: ['AD CONCEPTS', 'VIDEO HOOKS', 'WEEKLY CREATIVE'],
+    },
+    landing: {
+      tag: 'STAGE 03 / LANDING SYSTEMS',
+      title: 'Dedicated pages that finish the ad conversation',
+      desc: 'Sending ad traffic to a broad homepage leaks intent. We ship focused campaign pages that mirror the exact promise of each ad group.',
+      nodes: [
+        ['1. Ad-to-Page Match', 'ZERO FRICTION', false],
+        ['2. Objection Handling', 'NEAR THE CTA', false],
+        ['3. Clean Conversion Flow', 'CUSTOM LANDER', true],
+      ],
+      pills: ['LANDING PAGES', 'A/B EXPERIMENTS', 'FORM CLEANUP'],
+    },
+    lifecycle: {
+      tag: 'STAGE 04 / LIFECYCLE',
+      title: 'Keep interested buyers from slipping away',
+      desc: 'Getting the click is half the job. We tighten booking flows, email/WhatsApp follow-ups, and retention sequences so pipeline converts.',
+      nodes: [
+        ['1. Instant Triage', 'FAST RESPONSE', false],
+        ['2. Automated Follow-Up', 'EMAIL & WHATSAPP', true],
+        ['3. Retention Loop', 'REPEAT REVENUE', false],
+      ],
+      pills: ['BOOKING FLOWS', 'EMAIL SEQUENCES', 'CRM HANDOFF'],
+    },
+  };
+
+  if (stageTabs.length && bpTag && bpTitle && bpDesc && bpDiagram && bpDeliverables) {
+    stageTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const data = stageData[tab.dataset.stage];
+        if (!data) return;
+
+        stageTabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        bpTag.textContent = data.tag;
+        bpTitle.textContent = data.title;
+        bpDesc.textContent = data.desc;
+        bpDiagram.innerHTML = data.nodes
+          .map(
+            ([label, tag, hl]) =>
+              `<div class="bp-node${hl ? ' highlight' : ''}"><span>${label}</span><span class="mono">${tag}</span></div>`
+          )
+          .join('');
+        bpDeliverables.innerHTML = data.pills.map((p) => `<span class="bp-pill">${p}</span>`).join('');
+      });
+    });
+  }
+
+  // 7. Spotlight hover effect on cards
   document.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -79,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Scroll reveal choreography
+  // 8. Scroll reveal choreography
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -91,14 +349,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 5. Contact form: honest mailto draft + clipboard copy
+  // 9. Contact form: honest mailto draft + clipboard copy
   const agencyForm = document.getElementById('agency-form');
   const formMsg = document.getElementById('form-msg');
   const copyBriefBtn = document.getElementById('copy-brief-btn');
@@ -155,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Filterable grids (Resources & Blog)
+  // 10. Filterable grids (Resources & Blog)
   const filterBtns = document.querySelectorAll('.filter-btn');
   const filterGrid = document.getElementById('filter-grid');
   if (filterBtns.length && filterGrid) {
@@ -173,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Interactive Break-even ROAS & CPA Calculator (Resources)
+  // 11. Interactive Break-even ROAS & CPA Calculator (Resources)
   const aovInput = document.getElementById('calc-aov');
   const marginInput = document.getElementById('calc-margin');
   const spendInput = document.getElementById('calc-spend');
@@ -204,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
     recalc();
   }
 
-  // 8. Playbook & Essay Reader Modal + Deep-link hash support
+  // 12. Playbook & Essay Reader Modal + Deep-link hash support
   const docs = {
     'cro-teardown': {
       tag: 'CHECKLIST • LANDING PAGES',
@@ -330,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 9. Dynamic footer year
+  // 13. Dynamic footer year
   const yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
