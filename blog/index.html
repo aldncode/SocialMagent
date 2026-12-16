@@ -8,10 +8,12 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="logo" href="/">
@@ -31,7 +33,7 @@
       </nav>
       <div class="topbar-right">
         <a class="btn btn-accent btn-sm" href="/#contact">Talk to us</a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
         </button>
@@ -46,26 +48,26 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="wrap">
         <span class="mono mono-accent">THE BLOG</span>
-        <h1>Notes from <span class="serif-italic">inside</span> the work.</h1>
+        <h1>Notes from inside the work.</h1>
         <p>
-          Things we've learned running real ad accounts, rewriting websites, and talking to buyers. No fluff or recycled buzzwords.
+          Things we've learned running ad accounts, rewriting websites, and talking to buyers. No fluff or recycled buzzwords.
         </p>
       </div>
     </section>
 
     <!-- Featured Essay -->
-    <section class="section">
+    <section class="section" id="essay-paid-social">
       <div class="wrap">
         <article class="card" style="padding: clamp(28px, 4vw, 48px);">
-          <div class="work-top">
+          <div class="index-row" style="border-top: none; padding-top: 0;">
             <span class="mono mono-accent">FEATURED &bull; STRATEGY</span>
             <span class="mono">5 MIN READ</span>
           </div>
-          <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.08; margin: 0;">
+          <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.08; margin: 16px 0 12px;">
             Why most paid social fails before the first click
           </h2>
           <p style="max-width: 65ch;">
@@ -90,32 +92,32 @@
         </div>
 
         <div class="grid-3" id="filter-grid">
-          <article class="card" data-category="creative">
+          <article class="card" data-category="creative" id="essay-first-three-seconds">
             <span class="mono">CREATIVE &bull; 5 MIN</span>
             <h3>What actually happens in the first three seconds of an ad</h3>
             <p>Weird visual gimmicks get cheap clicks from the wrong people. Here is how to open with a real problem your buyer recognizes.</p>
             <div class="card-footer">
-              <span class="mono">DEC 2026</span>
+              <span class="mono">CREATIVE</span>
               <button class="text-link open-reader" type="button" data-doc="essay-first-three-seconds">Read &rarr;</button>
             </div>
           </article>
 
-          <article class="card" data-category="web">
+          <article class="card" data-category="web" id="essay-landing-pages">
             <span class="mono">WEB &bull; 4 MIN</span>
             <h3>Stop sending paid traffic to your homepage</h3>
             <p>Your homepage is trying to talk to everyone at once. A buyer who clicked an ad only cares about the promise in that ad.</p>
             <div class="card-footer">
-              <span class="mono">NOV 2026</span>
+              <span class="mono">WEB &amp; CRO</span>
               <button class="text-link open-reader" type="button" data-doc="essay-landing-pages">Read &rarr;</button>
             </div>
           </article>
 
-          <article class="card" data-category="strategy">
+          <article class="card" data-category="strategy" id="essay-mer-roas">
             <span class="mono">STRATEGY &bull; 6 MIN</span>
             <h3>Why ad-platform ROAS lies to you (and what to check instead)</h3>
             <p>Every ad manager wants to take credit for the sale. Here is a cleaner weekly scorecard anchored on actual bank-account math.</p>
             <div class="card-footer">
-              <span class="mono">OCT 2026</span>
+              <span class="mono">MEASUREMENT</span>
               <button class="text-link open-reader" type="button" data-doc="essay-mer-roas">Read &rarr;</button>
             </div>
           </article>
@@ -147,7 +149,7 @@
             </span>
             SocialMagent
           </a>
-          <p class="mono" style="margin-top: 12px;">MARKETING, CREATIVE &amp; GROWTH STUDIO.</p>
+          <p class="mono" style="margin-top: 12px;">MARKETING, CREATIVE &amp; CONVERSION STUDIO.</p>
         </div>
         <div class="footer-links">
           <a href="/">Home</a>

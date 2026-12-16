@@ -1,41 +1,82 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile navigation toggle
+  // 1. Mobile navigation toggle + Escape key close
   const menuBtn = document.getElementById('menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
   if (menuBtn && mobileNav) {
+    const closeMobileNav = () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileNav.hidden = true;
+    };
+
     menuBtn.addEventListener('click', () => {
       const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-expanded', String(!expanded));
       mobileNav.hidden = expanded;
     });
+
     mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) closeMobileNav();
     });
   }
 
-  // 2. Contact form validation
+  // 2. Contact form: honest mailto draft + clipboard copy (no fake backend submission)
   const agencyForm = document.getElementById('agency-form');
   const formMsg = document.getElementById('form-msg');
+  const copyBriefBtn = document.getElementById('copy-brief-btn');
+
+  const getFormPayload = () => {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const scope = document.getElementById('f-scope').value;
+    const notes = document.getElementById('f-notes').value.trim();
+    return { name, email, company, scope, notes };
+  };
+
+  const validatePayload = ({ name, email, notes }) => {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !emailOk || notes.length < 8) {
+      formMsg.textContent = 'Please add your name, a valid email, and a quick note about what you are working on.';
+      formMsg.hidden = false;
+      return false;
+    }
+    return true;
+  };
+
   if (agencyForm && formMsg) {
     agencyForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('f-name').value.trim();
-      const email = document.getElementById('f-email').value.trim();
-      const notes = document.getElementById('f-notes').value.trim();
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const data = getFormPayload();
+      if (!validatePayload(data)) return;
 
-      if (!name || !emailOk || notes.length < 8) {
-        formMsg.textContent = 'Please add your name, a valid email, and a quick note about what you are working on.';
-        formMsg.hidden = false;
-        return;
-      }
+      const subject = encodeURIComponent(`Project inquiry from ${data.name}${data.company ? ` (${data.company})` : ''}`);
+      const body = encodeURIComponent(
+        `Name: ${data.name}\nEmail: ${data.email}\nWebsite: ${data.company || 'N/A'}\nFocus: ${data.scope}\n\nNotes:\n${data.notes}`
+      );
 
-      formMsg.textContent = `Got it, ${name.split(' ')[0]}. We'll reply to ${email} within one business day.`;
+      formMsg.textContent = 'Opening your email client with the brief pre-filled (or use Copy brief below).';
       formMsg.hidden = false;
-      agencyForm.reset();
+      window.location.href = `mailto:hello@socialmagent.online?subject=${subject}&body=${body}`;
+    });
+  }
+
+  if (copyBriefBtn && formMsg) {
+    copyBriefBtn.addEventListener('click', async () => {
+      const data = getFormPayload();
+      if (!validatePayload(data)) return;
+
+      const text = `To: hello@socialmagent.online\nName: ${data.name}\nEmail: ${data.email}\nWebsite: ${data.company || 'N/A'}\nFocus: ${data.scope}\n\n${data.notes}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        formMsg.textContent = 'Brief copied to clipboard. Send it anytime to hello@socialmagent.online.';
+      } catch {
+        formMsg.textContent = 'Please email your note directly to hello@socialmagent.online.';
+      }
+      formMsg.hidden = false;
     });
   }
 
@@ -88,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     recalc();
   }
 
-  // 5. Playbook & Essay Reader Modal
+  // 5. Playbook & Essay Reader Modal + Deep-link hash support
   const docs = {
     'cro-teardown': {
       tag: 'CHECKLIST • LANDING PAGES',
@@ -163,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Stop sending paid traffic to your homepage',
       body: `
         <p>Your homepage has to explain your whole company to investors, job applicants, partners, and customers. A buyer who clicked a specific ad doesn't care about any of that.</p>
-        <p>Send them to a clean, focused page built for that single ad angle. Almost every time we do this, conversion rates jump without touching a single ad setting.</p>
+        <p>Send them to a clean, focused page built for that single ad angle. Focus the headline, proof, and call-to-action on finishing the exact conversation the ad started.</p>
       `,
     },
     'essay-mer-roas': {
@@ -183,15 +224,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalClose = document.getElementById('modal-close');
 
   if (modal && modalTag && modalTitle && modalBody && modalClose) {
+    const openDoc = (docId) => {
+      const doc = docs[docId];
+      if (!doc) return;
+      modalTag.textContent = doc.tag;
+      modalTitle.textContent = doc.title;
+      modalBody.innerHTML = doc.body;
+      modal.hidden = false;
+    };
+
     document.querySelectorAll('.open-reader').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const doc = docs[btn.dataset.doc];
-        if (!doc) return;
-        modalTag.textContent = doc.tag;
-        modalTitle.textContent = doc.title;
-        modalBody.innerHTML = doc.body;
-        modal.hidden = false;
-      });
+      btn.addEventListener('click', () => openDoc(btn.dataset.doc));
     });
 
     const closeModal = () => {
@@ -205,6 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !modal.hidden) closeModal();
     });
+
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && docs[hashId]) {
+      openDoc(hashId);
+    }
   }
 
   // 6. Dynamic footer year

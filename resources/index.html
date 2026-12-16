@@ -8,10 +8,12 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="logo" href="/">
@@ -31,7 +33,7 @@
       </nav>
       <div class="topbar-right">
         <a class="btn btn-accent btn-sm" href="/#contact">Talk to us</a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
         </button>
@@ -46,11 +48,11 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="wrap">
         <span class="mono mono-accent">TOOLS &amp; PLAYBOOKS</span>
-        <h1>Useful stuff we <span class="serif-italic">actually</span> use.</h1>
+        <h1>Useful tools we actually use.</h1>
         <p>
           No email gates, no 50-page PDFs. Just the quick math tools and checklists we run through with our own clients.
         </p>
@@ -58,7 +60,7 @@
     </section>
 
     <!-- Interactive Unit Economics Calculator -->
-    <section class="section">
+    <section class="section" id="calculator">
       <div class="wrap">
         <div class="section-header">
           <div>
@@ -117,6 +119,7 @@
             <span class="mono mono-accent">CHECKLISTS &amp; TEMPLATES</span>
             <h2>Playbooks you can steal.</h2>
           </div>
+          <p>Short, practical frameworks you can run with your team this week.</p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter resources">
@@ -127,7 +130,7 @@
         </div>
 
         <div class="grid-2" id="filter-grid">
-          <article class="card" data-category="cro">
+          <article class="card" data-category="cro" id="cro-teardown">
             <span class="mono">CHECKLIST &bull; LANDING PAGES</span>
             <h3>The 14-Point Landing Page Check</h3>
             <p>Everything we look at—above-the-fold clarity, ad message match, proof, and form friction—before sending paid clicks to a page.</p>
@@ -137,7 +140,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="paid">
+          <article class="card" data-category="paid" id="creative-matrix">
             <span class="mono">TEMPLATE &bull; PAID ADS</span>
             <h3>How we structure a 3x3 ad test</h3>
             <p>A simple way to test three angles and three opening hooks without burning your whole budget on guesswork.</p>
@@ -147,7 +150,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="brand">
+          <article class="card" data-category="brand" id="positioning-brief">
             <span class="mono">WORKSHEET &bull; POSITIONING</span>
             <h3>One-page positioning brief</h3>
             <p>Four plain questions that force you to decide who you're for, what you're replacing, and why someone should switch now.</p>
@@ -157,7 +160,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="paid">
+          <article class="card" data-category="paid" id="attribution-check">
             <span class="mono">GUIDE &bull; MEASUREMENT</span>
             <h3>Sanity-checking your ad attribution</h3>
             <p>How to pair ad-platform numbers with total revenue and a simple post-purchase question so you don't fool yourself.</p>
@@ -194,7 +197,7 @@
             </span>
             SocialMagent
           </a>
-          <p class="mono" style="margin-top: 12px;">MARKETING, CREATIVE &amp; GROWTH STUDIO.</p>
+          <p class="mono" style="margin-top: 12px;">MARKETING, CREATIVE &amp; CONVERSION STUDIO.</p>
         </div>
         <div class="footer-links">
           <a href="/">Home</a>
