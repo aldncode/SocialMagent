@@ -2,6 +2,7 @@
 import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
+import '../styles/editorial.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
@@ -23,7 +24,15 @@ const isHome = Astro.url.pathname === '/';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="theme-color" content="#07070b" />
+
+    <!-- Editorial Display & Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -44,6 +53,9 @@ const isHome = Astro.url.pathname === '/';
     <meta name="twitter:image:alt" content="Magent — business that answers back." />
   </head>
   <body class={isHome ? 'is-experience' : undefined}>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-shell">
       <Header />
