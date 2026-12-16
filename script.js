@@ -23,7 +23,82 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Contact form: honest mailto draft + clipboard copy (no fake backend submission)
+  // 2. Interactive Before / After Tear-Down (Home Hero)
+  const tdBtns = document.querySelectorAll('.teardown-btn');
+  const tdBadge = document.getElementById('td-badge');
+  const tdHeadline = document.getElementById('td-headline');
+  const tdBody = document.getElementById('td-body');
+  const tdNote = document.getElementById('td-note');
+
+  const tdStates = {
+    before: {
+      badge: 'TYPICAL HOMEPAGE',
+      isAfter: false,
+      headline: '"The next-generation platform to empower your business growth."',
+      body: 'We leverage seamless workflows and holistic solutions to unlock your team\'s full potential across every touchpoint.',
+      note: 'Diagnosis: Could be any software company on earth. Visitors bounce in 4 seconds.',
+    },
+    after: {
+      badge: 'SOCIALMAGENT REWRITE',
+      isAfter: true,
+      headline: '"Cut weekly invoice reconciliation from 6 hours to 15 minutes."',
+      body: 'Built for multi-location finance teams tired of chasing PDFs across five spreadsheets. Connect your bank feed in two minutes.',
+      note: 'Fix: Specific buyer, concrete problem, measurable time saved—before the first scroll.',
+    },
+  };
+
+  if (tdBtns.length && tdBadge && tdHeadline && tdBody && tdNote) {
+    tdBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.teardown;
+        const state = tdStates[key];
+        if (!state) return;
+
+        tdBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        tdBadge.textContent = state.badge;
+        tdBadge.classList.toggle('is-after', state.isAfter);
+        tdHeadline.textContent = state.headline;
+        tdBody.textContent = state.body;
+        tdNote.textContent = state.note;
+      });
+    });
+  }
+
+  // 3. Spotlight hover effect on cards
+  document.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // 4. Scroll reveal choreography
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 5. Contact form: honest mailto draft + clipboard copy
   const agencyForm = document.getElementById('agency-form');
   const formMsg = document.getElementById('form-msg');
   const copyBriefBtn = document.getElementById('copy-brief-btn');
@@ -80,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Filterable grids (Resources & Blog)
+  // 6. Filterable grids (Resources & Blog)
   const filterBtns = document.querySelectorAll('.filter-btn');
   const filterGrid = document.getElementById('filter-grid');
   if (filterBtns.length && filterGrid) {
@@ -98,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Interactive Break-even ROAS & CPA Calculator (Resources)
+  // 7. Interactive Break-even ROAS & CPA Calculator (Resources)
   const aovInput = document.getElementById('calc-aov');
   const marginInput = document.getElementById('calc-margin');
   const spendInput = document.getElementById('calc-spend');
@@ -129,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     recalc();
   }
 
-  // 5. Playbook & Essay Reader Modal + Deep-link hash support
+  // 8. Playbook & Essay Reader Modal + Deep-link hash support
   const docs = {
     'cro-teardown': {
       tag: 'CHECKLIST • LANDING PAGES',
@@ -255,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 6. Dynamic footer year
+  // 9. Dynamic footer year
   const yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

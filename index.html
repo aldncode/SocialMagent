@@ -53,16 +53,15 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-meta">
-          <span class="mono">INDEPENDENT MARKETING STUDIO</span>
-          <span class="mono mono-accent">SOCIALMAGENT.ONLINE</span>
+          <span class="mono status-dot">INDEPENDENT MARKETING &amp; CONVERSION STUDIO</span>
+          <span class="mono">SOCIALMAGENT.ONLINE</span>
         </div>
 
-        <h1 class="hero-title">
-          Good marketing feels <span class="accent-word">obvious</span> in hindsight.
-        </h1>
-
-        <div class="hero-bottom">
+        <div class="hero-grid">
           <div>
+            <h1 class="hero-title">
+              Good marketing feels <span class="accent-word">obvious</span> in hindsight.
+            </h1>
             <p class="hero-lead">
               Most growing teams don't have a traffic problem—they have a clarity problem. We help you figure out what to say, run ads people don't immediately skip, and build pages that do the selling.
             </p>
@@ -72,30 +71,35 @@
             </div>
           </div>
 
-          <div class="index-list" aria-label="Core practices">
-            <div class="index-row">
-              <span>01 / Positioning &amp; Messaging</span>
-              <span>WHAT YOU SAY</span>
+          <!-- Interactive Before / After Message Tear-Down -->
+          <div class="teardown-frame" aria-label="Interactive messaging tear-down">
+            <div class="teardown-top">
+              <span class="mono">LIVE TEAR-DOWN</span>
+              <div class="teardown-switch" role="tablist" aria-label="Compare before and after">
+                <button class="teardown-btn active" type="button" data-teardown="before" role="tab" aria-selected="true">Before</button>
+                <button class="teardown-btn" type="button" data-teardown="after" role="tab" aria-selected="false">After</button>
+              </div>
             </div>
-            <div class="index-row">
-              <span>02 / Paid Social &amp; Search</span>
-              <span>WHERE YOU SHOW UP</span>
-            </div>
-            <div class="index-row">
-              <span>03 / Websites &amp; Landing Pages</span>
-              <span>WHERE PEOPLE CONVERT</span>
-            </div>
-            <div class="index-row">
-              <span>04 / Content &amp; Lifecycle</span>
-              <span>WHY THEY STAY</span>
+
+            <div class="teardown-stage" id="teardown-stage">
+              <div>
+                <span class="teardown-badge" id="td-badge">TYPICAL HOMEPAGE</span>
+                <h3 id="td-headline">"The next-generation platform to empower your business growth."</h3>
+                <p id="td-body">
+                  We leverage seamless workflows and holistic solutions to unlock your team's full potential across every touchpoint.
+                </p>
+              </div>
+              <div class="teardown-note" id="td-note">
+                Diagnosis: Could be any software company on earth. Visitors bounce in 4 seconds.
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- What We Fix (Sticky Editorial Split — Zero Fake Metrics) -->
-    <section class="section" id="focus">
+    <!-- What We Fix (Sticky Editorial Split) -->
+    <section class="section" id="focus" data-reveal>
       <div class="wrap split-grid">
         <div class="sticky-col">
           <span class="mono mono-accent">01 / WHAT WE FIX</span>
@@ -163,7 +167,7 @@
     </section>
 
     <!-- How We Work -->
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="wrap">
         <div class="section-header">
           <div>
@@ -199,7 +203,7 @@
     </section>
 
     <!-- Notes & Tools Preview -->
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="wrap">
         <div class="section-header">
           <div>
@@ -244,7 +248,7 @@
     </section>
 
     <!-- Contact / CTA -->
-    <section class="cta-band" id="contact">
+    <section class="cta-band" id="contact" data-reveal>
       <div class="wrap cta-grid">
         <div>
           <span class="mono mono-accent">04 / LET'S TALK</span>
